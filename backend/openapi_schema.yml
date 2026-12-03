@@ -1,0 +1,6831 @@
+openapi: 3.0.3
+info:
+  title: EduManage BD - School ERP REST API
+  version: 1.0.0
+  description: Production-grade, enterprise-scale School and Student Management System
+    for Bangladesh Schools (NCTB Class 1 to 10).
+paths:
+  /api/v1/academics/classes/:
+    get:
+      operationId: academics_classes_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedClassRoomList'
+          description: ''
+    post:
+      operationId: academics_classes_create
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClassRoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ClassRoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ClassRoomRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassRoom'
+          description: ''
+  /api/v1/academics/classes/{id}/:
+    get:
+      operationId: academics_classes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassRoom'
+          description: ''
+    put:
+      operationId: academics_classes_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClassRoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ClassRoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ClassRoomRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassRoom'
+          description: ''
+    patch:
+      operationId: academics_classes_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedClassRoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedClassRoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedClassRoomRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassRoom'
+          description: ''
+    delete:
+      operationId: academics_classes_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/academics/sections/:
+    get:
+      operationId: academics_sections_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSectionList'
+          description: ''
+    post:
+      operationId: academics_sections_create
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SectionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SectionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SectionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Section'
+          description: ''
+  /api/v1/academics/sections/{id}/:
+    get:
+      operationId: academics_sections_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Section'
+          description: ''
+    put:
+      operationId: academics_sections_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SectionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SectionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SectionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Section'
+          description: ''
+    patch:
+      operationId: academics_sections_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSectionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSectionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSectionRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Section'
+          description: ''
+    delete:
+      operationId: academics_sections_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/academics/subjects/:
+    get:
+      operationId: academics_subjects_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSubjectList'
+          description: ''
+    post:
+      operationId: academics_subjects_create
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+  /api/v1/academics/subjects/{id}/:
+    get:
+      operationId: academics_subjects_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+    put:
+      operationId: academics_subjects_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+    patch:
+      operationId: academics_subjects_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+    delete:
+      operationId: academics_subjects_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/academics/years/:
+    get:
+      operationId: academics_years_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAcademicYearList'
+          description: ''
+    post:
+      operationId: academics_years_create
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcademicYearRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AcademicYearRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AcademicYearRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicYear'
+          description: ''
+  /api/v1/academics/years/{id}/:
+    get:
+      operationId: academics_years_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicYear'
+          description: ''
+    put:
+      operationId: academics_years_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcademicYearRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AcademicYearRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AcademicYearRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicYear'
+          description: ''
+    patch:
+      operationId: academics_years_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAcademicYearRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAcademicYearRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAcademicYearRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicYear'
+          description: ''
+    delete:
+      operationId: academics_years_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - academics
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admissions/applications/:
+    get:
+      operationId: admissions_applications_list
+      parameters:
+      - in: query
+        name: academic_year
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: classroom
+        schema:
+          type: string
+          format: uuid
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - APPROVED
+          - ENROLLED
+          - PENDING
+          - REJECTED
+        description: |-
+          * `PENDING` - Pending Review (বিচারাধীন)
+          * `APPROVED` - Approved for Admission (অনুমোদিত)
+          * `REJECTED` - Rejected (প্রত্যাখ্যাত)
+          * `ENROLLED` - Enrolled (ভর্তি সম্পন্ন)
+      tags:
+      - admissions
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdmissionApplicationList'
+          description: ''
+    post:
+      operationId: admissions_applications_create
+      tags:
+      - admissions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdmissionApplicationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdmissionApplicationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdmissionApplicationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdmissionApplication'
+          description: ''
+  /api/v1/admissions/applications/{id}/:
+    get:
+      operationId: admissions_applications_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this admission application.
+        required: true
+      tags:
+      - admissions
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdmissionApplication'
+          description: ''
+    put:
+      operationId: admissions_applications_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this admission application.
+        required: true
+      tags:
+      - admissions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdmissionApplicationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdmissionApplicationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdmissionApplicationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdmissionApplication'
+          description: ''
+    patch:
+      operationId: admissions_applications_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this admission application.
+        required: true
+      tags:
+      - admissions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdmissionApplicationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdmissionApplicationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdmissionApplicationRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdmissionApplication'
+          description: ''
+    delete:
+      operationId: admissions_applications_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this admission application.
+        required: true
+      tags:
+      - admissions
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admissions/applications/{id}/enroll/:
+    post:
+      operationId: admissions_applications_enroll_create
+      description: '1-Click Enrollment: Convert approved admission into official User
+        + StudentProfile + Enrollment.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this admission application.
+        required: true
+      tags:
+      - admissions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdmissionApplicationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdmissionApplicationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdmissionApplicationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdmissionApplication'
+          description: ''
+  /api/v1/admissions/applications/track/:
+    get:
+      operationId: admissions_applications_track_retrieve
+      description: Public endpoint allowing parents to track their admission status
+        by application_no and phone.
+      tags:
+      - admissions
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdmissionApplication'
+          description: ''
+  /api/v1/attendance/records/:
+    get:
+      operationId: attendance_records_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStudentAttendanceList'
+          description: ''
+    post:
+      operationId: attendance_records_create
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentAttendanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentAttendanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentAttendanceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentAttendance'
+          description: ''
+  /api/v1/attendance/records/{id}/:
+    get:
+      operationId: attendance_records_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentAttendance'
+          description: ''
+    put:
+      operationId: attendance_records_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentAttendanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentAttendanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentAttendanceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentAttendance'
+          description: ''
+    patch:
+      operationId: attendance_records_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentAttendanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentAttendanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentAttendanceRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentAttendance'
+          description: ''
+    delete:
+      operationId: attendance_records_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/attendance/records/bulk-mark/:
+    post:
+      operationId: attendance_records_bulk_mark_create
+      description: Batch submit daily roll call for an entire section.
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentAttendanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentAttendanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentAttendanceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentAttendance'
+          description: ''
+  /api/v1/attendance/records/section-sheet/:
+    get:
+      operationId: attendance_records_section_sheet_retrieve
+      description: Get roll call sheet with all enrolled students and their attendance
+        status for a date.
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentAttendance'
+          description: ''
+  /api/v1/attendance/records/summary/:
+    get:
+      operationId: attendance_records_summary_retrieve
+      description: Get attendance summary statistics.
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentAttendance'
+          description: ''
+  /api/v1/auth/change-password/:
+    post:
+      operationId: auth_change_password_create
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomTokenObtainPairRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomTokenObtainPairRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomTokenObtainPairRequest'
+        required: true
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      description: Retrieve or update currently logged in user profile.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: auth_me_partial_update
+      description: Retrieve or update currently logged in user profile.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/refresh/:
+    post:
+      operationId: auth_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/v1/auth/users/:
+    get:
+      operationId: auth_users_list
+      description: Admin endpoint to list, retrieve, create, update, and manage users.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUserList'
+          description: ''
+    post:
+      operationId: auth_users_create
+      description: Admin endpoint to list, retrieve, create, update, and manage users.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserCreate'
+          description: ''
+  /api/v1/auth/users/{id}/:
+    get:
+      operationId: auth_users_retrieve
+      description: Admin endpoint to list, retrieve, create, update, and manage users.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    put:
+      operationId: auth_users_update
+      description: Admin endpoint to list, retrieve, create, update, and manage users.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    patch:
+      operationId: auth_users_partial_update
+      description: Admin endpoint to list, retrieve, create, update, and manage users.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    delete:
+      operationId: auth_users_destroy
+      description: Admin endpoint to list, retrieve, create, update, and manage users.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/exams/marks/:
+    get:
+      operationId: exams_marks_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - exams
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMarkEntryList'
+          description: ''
+    post:
+      operationId: exams_marks_create
+      tags:
+      - exams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarkEntryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MarkEntryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MarkEntryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkEntry'
+          description: ''
+  /api/v1/exams/marks/{id}/:
+    get:
+      operationId: exams_marks_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - exams
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkEntry'
+          description: ''
+    put:
+      operationId: exams_marks_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - exams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarkEntryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MarkEntryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MarkEntryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkEntry'
+          description: ''
+    patch:
+      operationId: exams_marks_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - exams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMarkEntryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedMarkEntryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedMarkEntryRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkEntry'
+          description: ''
+    delete:
+      operationId: exams_marks_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - exams
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/exams/marks/batch-submit/:
+    post:
+      operationId: exams_marks_batch_submit_create
+      description: Batch submit marks for all students in a section for a specific
+        subject.
+      tags:
+      - exams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarkEntryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MarkEntryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MarkEntryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkEntry'
+          description: ''
+  /api/v1/exams/marks/report-card/:
+    get:
+      operationId: exams_marks_report_card_retrieve
+      description: Generate detailed individual report card / marksheet for a student.
+      tags:
+      - exams
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkEntry'
+          description: ''
+  /api/v1/exams/marks/tabulation-sheet/:
+    get:
+      operationId: exams_marks_tabulation_sheet_retrieve
+      description: Generate official Bangladesh Board Tabulation Sheet for a section
+        in an examination.
+      tags:
+      - exams
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkEntry'
+          description: ''
+  /api/v1/exams/terms/:
+    get:
+      operationId: exams_terms_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - exams
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedExamTermList'
+          description: ''
+    post:
+      operationId: exams_terms_create
+      tags:
+      - exams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExamTermRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExamTermRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExamTermRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamTerm'
+          description: ''
+  /api/v1/exams/terms/{id}/:
+    get:
+      operationId: exams_terms_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - exams
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamTerm'
+          description: ''
+    put:
+      operationId: exams_terms_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - exams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExamTermRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExamTermRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExamTermRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamTerm'
+          description: ''
+    patch:
+      operationId: exams_terms_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - exams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedExamTermRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedExamTermRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedExamTermRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamTerm'
+          description: ''
+    delete:
+      operationId: exams_terms_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - exams
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/finance/fee-heads/:
+    get:
+      operationId: finance_fee_heads_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - finance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFeeHeadList'
+          description: ''
+    post:
+      operationId: finance_fee_heads_create
+      tags:
+      - finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeeHeadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FeeHeadRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FeeHeadRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeHead'
+          description: ''
+  /api/v1/finance/fee-heads/{id}/:
+    get:
+      operationId: finance_fee_heads_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - finance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeHead'
+          description: ''
+    put:
+      operationId: finance_fee_heads_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeeHeadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FeeHeadRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FeeHeadRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeHead'
+          description: ''
+    patch:
+      operationId: finance_fee_heads_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFeeHeadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFeeHeadRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFeeHeadRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeHead'
+          description: ''
+    delete:
+      operationId: finance_fee_heads_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - finance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/finance/invoices/:
+    get:
+      operationId: finance_invoices_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - finance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFeeInvoiceList'
+          description: ''
+    post:
+      operationId: finance_invoices_create
+      tags:
+      - finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeInvoice'
+          description: ''
+  /api/v1/finance/invoices/{id}/:
+    get:
+      operationId: finance_invoices_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - finance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeInvoice'
+          description: ''
+    put:
+      operationId: finance_invoices_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeInvoice'
+          description: ''
+    patch:
+      operationId: finance_invoices_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFeeInvoiceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFeeInvoiceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFeeInvoiceRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeInvoice'
+          description: ''
+    delete:
+      operationId: finance_invoices_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - finance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/finance/invoices/{id}/record-payment/:
+    post:
+      operationId: finance_invoices_record_payment_create
+      description: Record cash or MFS (bKash/Nagad) payment against this invoice.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeInvoice'
+          description: ''
+  /api/v1/finance/invoices/batch-generate/:
+    post:
+      operationId: finance_invoices_batch_generate_create
+      description: Generate tuition/exam invoices for all active students in a section.
+      tags:
+      - finance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FeeInvoiceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeInvoice'
+          description: ''
+  /api/v1/finance/payments/:
+    get:
+      operationId: finance_payments_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - finance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFeePaymentList'
+          description: ''
+  /api/v1/finance/payments/{id}/:
+    get:
+      operationId: finance_payments_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - finance
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeePayment'
+          description: ''
+  /api/v1/notifications/notices/:
+    get:
+      operationId: notifications_notices_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNoticeList'
+          description: ''
+    post:
+      operationId: notifications_notices_create
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoticeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NoticeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NoticeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notice'
+          description: ''
+  /api/v1/notifications/notices/{id}/:
+    get:
+      operationId: notifications_notices_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notice'
+          description: ''
+    put:
+      operationId: notifications_notices_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoticeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NoticeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NoticeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notice'
+          description: ''
+    patch:
+      operationId: notifications_notices_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedNoticeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedNoticeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedNoticeRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notice'
+          description: ''
+    delete:
+      operationId: notifications_notices_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/notifications/sms-logs/:
+    get:
+      operationId: notifications_sms_logs_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSMSLogList'
+          description: ''
+    post:
+      operationId: notifications_sms_logs_create
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SMSLogRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SMSLogRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SMSLogRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SMSLog'
+          description: ''
+  /api/v1/notifications/sms-logs/{id}/:
+    get:
+      operationId: notifications_sms_logs_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SMSLog'
+          description: ''
+    put:
+      operationId: notifications_sms_logs_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SMSLogRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SMSLogRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SMSLogRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SMSLog'
+          description: ''
+    patch:
+      operationId: notifications_sms_logs_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSMSLogRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSMSLogRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSMSLogRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SMSLog'
+          description: ''
+    delete:
+      operationId: notifications_sms_logs_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/notifications/sms-logs/send-sms/:
+    post:
+      operationId: notifications_sms_logs_send_sms_create
+      description: Dispatch instant SMS via Bangladesh SMS Gateway and log result.
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SMSLogRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SMSLogRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SMSLogRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SMSLog'
+          description: ''
+  /api/v1/reports/dashboard/:
+    get:
+      operationId: reports_dashboard_retrieve
+      description: Unified multi-role dashboard statistics endpoint.
+      tags:
+      - reports
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/schools/:
+    get:
+      operationId: schools_list
+      description: |-
+        CRUD for schools.
+        Super Admins can create/delete; School Admins can view/update their own school.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - schools
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSchoolList'
+          description: ''
+    post:
+      operationId: schools_create
+      description: |-
+        CRUD for schools.
+        Super Admins can create/delete; School Admins can view/update their own school.
+      tags:
+      - schools
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SchoolRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SchoolRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SchoolRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/School'
+          description: ''
+  /api/v1/schools/{id}/:
+    get:
+      operationId: schools_retrieve
+      description: |-
+        CRUD for schools.
+        Super Admins can create/delete; School Admins can view/update their own school.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - schools
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/School'
+          description: ''
+    put:
+      operationId: schools_update
+      description: |-
+        CRUD for schools.
+        Super Admins can create/delete; School Admins can view/update their own school.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - schools
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SchoolRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SchoolRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SchoolRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/School'
+          description: ''
+    patch:
+      operationId: schools_partial_update
+      description: |-
+        CRUD for schools.
+        Super Admins can create/delete; School Admins can view/update their own school.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - schools
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSchoolRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSchoolRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSchoolRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/School'
+          description: ''
+    delete:
+      operationId: schools_destroy
+      description: |-
+        CRUD for schools.
+        Super Admins can create/delete; School Admins can view/update their own school.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - schools
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/staff/:
+    get:
+      operationId: staff_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - staff
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStaffProfileList'
+          description: ''
+    post:
+      operationId: staff_create
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaffProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StaffProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StaffProfileRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProfile'
+          description: ''
+  /api/v1/staff/{id}/:
+    get:
+      operationId: staff_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - staff
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProfile'
+          description: ''
+    put:
+      operationId: staff_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaffProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StaffProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StaffProfileRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProfile'
+          description: ''
+    patch:
+      operationId: staff_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - staff
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStaffProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStaffProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStaffProfileRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffProfile'
+          description: ''
+    delete:
+      operationId: staff_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - staff
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/students/enrollments/:
+    get:
+      operationId: students_enrollments_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - students
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStudentEnrollmentList'
+          description: ''
+    post:
+      operationId: students_enrollments_create
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentEnrollmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentEnrollmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentEnrollmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentEnrollment'
+          description: ''
+  /api/v1/students/enrollments/{id}/:
+    get:
+      operationId: students_enrollments_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - students
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentEnrollment'
+          description: ''
+    put:
+      operationId: students_enrollments_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentEnrollmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentEnrollmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentEnrollmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentEnrollment'
+          description: ''
+    patch:
+      operationId: students_enrollments_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentEnrollmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentEnrollmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentEnrollmentRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentEnrollment'
+          description: ''
+    delete:
+      operationId: students_enrollments_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - students
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/students/profiles/:
+    get:
+      operationId: students_profiles_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - students
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStudentProfileList'
+          description: ''
+    post:
+      operationId: students_profiles_create
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentProfileRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentProfile'
+          description: ''
+  /api/v1/students/profiles/{id}/:
+    get:
+      operationId: students_profiles_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - students
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentProfile'
+          description: ''
+    put:
+      operationId: students_profiles_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentProfileRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentProfile'
+          description: ''
+    patch:
+      operationId: students_profiles_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentProfileRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentProfile'
+          description: ''
+    delete:
+      operationId: students_profiles_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - students
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    AcademicYear:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: e.g. 2026 or 2026-2027
+          maxLength: 50
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        is_current:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - end_date
+      - id
+      - name
+      - school
+      - start_date
+      - updated_at
+    AcademicYearRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          description: e.g. 2026 or 2026-2027
+          maxLength: 50
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        is_current:
+          type: boolean
+      required:
+      - end_date
+      - name
+      - school
+      - start_date
+    AdmissionApplication:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        application_no:
+          type: string
+          readOnly: true
+        academic_year:
+          type: string
+          format: uuid
+        academic_year_name:
+          type: string
+          readOnly: true
+        classroom:
+          type: string
+          format: uuid
+          description: Class seeking admission to
+        classroom_name:
+          type: string
+          readOnly: true
+        applicant_name_en:
+          type: string
+          maxLength: 150
+        applicant_name_bn:
+          type: string
+          maxLength: 150
+        gender:
+          $ref: '#/components/schemas/GenderEnum'
+        date_of_birth:
+          type: string
+          format: date
+        birth_certificate_no:
+          type: string
+          description: 17 digit online birth registration
+          maxLength: 50
+        religion:
+          type: string
+          maxLength: 30
+        blood_group:
+          type: string
+          maxLength: 5
+        father_name_en:
+          type: string
+          maxLength: 100
+        father_name_bn:
+          type: string
+          maxLength: 100
+        father_phone:
+          type: string
+          maxLength: 20
+        father_occupation:
+          type: string
+          maxLength: 100
+        mother_name_en:
+          type: string
+          maxLength: 100
+        mother_name_bn:
+          type: string
+          maxLength: 100
+        mother_phone:
+          type: string
+          maxLength: 20
+        guardian_phone:
+          type: string
+          description: Primary SMS & Emergency Phone No
+          maxLength: 20
+        present_address:
+          type: string
+        permanent_address:
+          type: string
+        previous_school_name:
+          type: string
+          maxLength: 200
+        previous_class:
+          type: string
+          maxLength: 50
+        previous_gpa:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/AdmissionApplicationStatusEnum'
+          readOnly: true
+        status_display:
+          type: string
+          readOnly: true
+        admin_notes:
+          type: string
+          readOnly: true
+        student:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - academic_year
+      - academic_year_name
+      - admin_notes
+      - applicant_name_en
+      - application_no
+      - classroom
+      - classroom_name
+      - created_at
+      - date_of_birth
+      - father_name_en
+      - guardian_phone
+      - id
+      - mother_name_en
+      - present_address
+      - school
+      - status
+      - status_display
+      - student
+      - updated_at
+    AdmissionApplicationRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+          format: uuid
+        classroom:
+          type: string
+          format: uuid
+          description: Class seeking admission to
+        applicant_name_en:
+          type: string
+          minLength: 1
+          maxLength: 150
+        applicant_name_bn:
+          type: string
+          maxLength: 150
+        gender:
+          $ref: '#/components/schemas/GenderEnum'
+        date_of_birth:
+          type: string
+          format: date
+        birth_certificate_no:
+          type: string
+          description: 17 digit online birth registration
+          maxLength: 50
+        religion:
+          type: string
+          minLength: 1
+          maxLength: 30
+        blood_group:
+          type: string
+          maxLength: 5
+        father_name_en:
+          type: string
+          minLength: 1
+          maxLength: 100
+        father_name_bn:
+          type: string
+          maxLength: 100
+        father_phone:
+          type: string
+          maxLength: 20
+        father_occupation:
+          type: string
+          maxLength: 100
+        mother_name_en:
+          type: string
+          minLength: 1
+          maxLength: 100
+        mother_name_bn:
+          type: string
+          maxLength: 100
+        mother_phone:
+          type: string
+          maxLength: 20
+        guardian_phone:
+          type: string
+          minLength: 1
+          description: Primary SMS & Emergency Phone No
+          maxLength: 20
+        present_address:
+          type: string
+          minLength: 1
+        permanent_address:
+          type: string
+        previous_school_name:
+          type: string
+          maxLength: 200
+        previous_class:
+          type: string
+          maxLength: 50
+        previous_gpa:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+          nullable: true
+      required:
+      - academic_year
+      - applicant_name_en
+      - classroom
+      - date_of_birth
+      - father_name_en
+      - guardian_phone
+      - mother_name_en
+      - present_address
+      - school
+    AdmissionApplicationStatusEnum:
+      enum:
+      - PENDING
+      - APPROVED
+      - REJECTED
+      - ENROLLED
+      type: string
+      description: |-
+        * `PENDING` - Pending Review (বিচারাধীন)
+        * `APPROVED` - Approved for Admission (অনুমোদিত)
+        * `REJECTED` - Rejected (প্রত্যাখ্যাত)
+        * `ENROLLED` - Enrolled (ভর্তি সম্পন্ন)
+    BlankEnum:
+      enum:
+      - ''
+    BloodGroupEnum:
+      enum:
+      - A+
+      - A-
+      - B+
+      - B-
+      - AB+
+      - AB-
+      - O+
+      - O-
+      type: string
+      description: |-
+        * `A+` - A+
+        * `A-` - A-
+        * `B+` - B+
+        * `B-` - B-
+        * `AB+` - AB+
+        * `AB-` - AB-
+        * `O+` - O+
+        * `O-` - O-
+    BoardEnum:
+      enum:
+      - DHAKA
+      - CHITTAGONG
+      - RAJSHAHI
+      - DINAJPUR
+      - COMILLA
+      - BARISAL
+      - SYLHET
+      - JESSORE
+      - MYMENSINGH
+      - MADRASAH
+      - TECHNICAL
+      type: string
+      description: |-
+        * `DHAKA` - Dhaka Education Board
+        * `CHITTAGONG` - Chittagong Education Board
+        * `RAJSHAHI` - Rajshahi Education Board
+        * `DINAJPUR` - Dinajpur Education Board
+        * `COMILLA` - Comilla Education Board
+        * `BARISAL` - Barisal Education Board
+        * `SYLHET` - Sylhet Education Board
+        * `JESSORE` - Jessore Education Board
+        * `MYMENSINGH` - Mymensingh Education Board
+        * `MADRASAH` - Bangladesh Madrasah Education Board
+        * `TECHNICAL` - Bangladesh Technical Education Board
+    ClassRoom:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        grade_level:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Grade level 1 to 10
+        name_en:
+          type: string
+          description: e.g. Class 10
+          maxLength: 50
+        name_bn:
+          type: string
+          description: e.g. ১০ম শ্রেণি
+          maxLength: 50
+        stage:
+          $ref: '#/components/schemas/StageEnum'
+        stage_display:
+          type: string
+          readOnly: true
+        section_count:
+          type: integer
+          readOnly: true
+        subject_count:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - grade_level
+      - id
+      - name_bn
+      - name_en
+      - school
+      - section_count
+      - stage_display
+      - subject_count
+      - updated_at
+    ClassRoomRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        grade_level:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Grade level 1 to 10
+        name_en:
+          type: string
+          minLength: 1
+          description: e.g. Class 10
+          maxLength: 50
+        name_bn:
+          type: string
+          minLength: 1
+          description: e.g. ১০ম শ্রেণি
+          maxLength: 50
+        stage:
+          $ref: '#/components/schemas/StageEnum'
+      required:
+      - grade_level
+      - name_bn
+      - name_en
+      - school
+    CustomTokenObtainPairRequest:
+      type: object
+      description: Custom JWT serializer that injects user role, school, and profile
+        into JWT payload.
+      properties:
+        username:
+          type: string
+          writeOnly: true
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - password
+      - username
+    DesignationEnum:
+      enum:
+      - HEADMASTER
+      - ASSISTANT_HEADMASTER
+      - SENIOR_TEACHER
+      - ASSISTANT_TEACHER
+      - LECTURER
+      - LIBRARIAN
+      - ACCOUNTANT
+      - OFFICE_ASSISTANT
+      - STAFF
+      type: string
+      description: |-
+        * `HEADMASTER` - Headmaster / Principal (প্রধান শিক্ষক)
+        * `ASSISTANT_HEADMASTER` - Assistant Headmaster (সহকারী প্রধান শিক্ষক)
+        * `SENIOR_TEACHER` - Senior Teacher (সিনিয়র শিক্ষক)
+        * `ASSISTANT_TEACHER` - Assistant Teacher (সহকারী শিক্ষক)
+        * `LECTURER` - Lecturer (প্রভাষক)
+        * `LIBRARIAN` - Librarian (গ্রন্থাগারিক)
+        * `ACCOUNTANT` - Accountant (হিসাবরক্ষক)
+        * `OFFICE_ASSISTANT` - Office Assistant / Computer Operator (অফিস সহকারী)
+        * `STAFF` - Supporting Staff (সহায়ক কর্মী)
+    ExamTerm:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+          format: uuid
+        academic_year_name:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          description: e.g. Annual Examination 2026
+          maxLength: 100
+        exam_type:
+          $ref: '#/components/schemas/ExamTypeEnum'
+        exam_type_display:
+          type: string
+          readOnly: true
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        is_published:
+          type: boolean
+          description: Set to True to publish results to students and parents
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - academic_year
+      - academic_year_name
+      - created_at
+      - end_date
+      - exam_type_display
+      - id
+      - name
+      - school
+      - start_date
+      - updated_at
+    ExamTermRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          description: e.g. Annual Examination 2026
+          maxLength: 100
+        exam_type:
+          $ref: '#/components/schemas/ExamTypeEnum'
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        is_published:
+          type: boolean
+          description: Set to True to publish results to students and parents
+      required:
+      - academic_year
+      - end_date
+      - name
+      - school
+      - start_date
+    ExamTypeEnum:
+      enum:
+      - FIRST_TERM
+      - HALF_YEARLY
+      - ANNUAL
+      - PRE_TEST_SSC
+      - TEST_SSC
+      - MODEL_TEST
+      type: string
+      description: |-
+        * `FIRST_TERM` - 1st Term Exam (১ম সাময়িক পরীক্ষা)
+        * `HALF_YEARLY` - Half Yearly Exam (অর্ধ-বার্ষিক পরীক্ষা)
+        * `ANNUAL` - Annual Exam (বার্ষিক পরীক্ষা)
+        * `PRE_TEST_SSC` - Pre-Test SSC Exam (প্রাক-নির্বাচনী পরীক্ষা)
+        * `TEST_SSC` - SSC Test Exam (নির্বাচনী পরীক্ষা)
+        * `MODEL_TEST` - Model Test (মডেল টেস্ট)
+    FeeHead:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: e.g. Monthly Tuition Fee / মাসিক বেতন, Admission Fee, Exam
+            Fee
+          maxLength: 100
+        code:
+          type: string
+          description: e.g. TUITION, ADMISSION, EXAM, SESSION
+          maxLength: 50
+        default_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Default amount in ৳ BDT
+        is_recurring:
+          type: boolean
+          description: Whether this fee repeats monthly
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - code
+      - created_at
+      - id
+      - name
+      - school
+      - updated_at
+    FeeHeadRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          description: e.g. Monthly Tuition Fee / মাসিক বেতন, Admission Fee, Exam
+            Fee
+          maxLength: 100
+        code:
+          type: string
+          minLength: 1
+          description: e.g. TUITION, ADMISSION, EXAM, SESSION
+          maxLength: 50
+        default_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Default amount in ৳ BDT
+        is_recurring:
+          type: boolean
+          description: Whether this fee repeats monthly
+      required:
+      - code
+      - name
+      - school
+    FeeInvoice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        invoice_no:
+          type: string
+          readOnly: true
+        student:
+          type: string
+          format: uuid
+        student_name:
+          type: string
+          readOnly: true
+        admission_number:
+          type: string
+          readOnly: true
+        fee_head:
+          type: string
+          format: uuid
+          nullable: true
+        fee_head_name:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          description: e.g. January 2026 Tuition Fee
+          maxLength: 200
+        month:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          nullable: true
+          description: Month 1 to 12
+        year:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: e.g. 2026
+        total_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        waiver_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Scholarship / waiver discount
+        net_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+        paid_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+        due_amount:
+          type: string
+          readOnly: true
+        due_date:
+          type: string
+          format: date
+        status:
+          allOf:
+          - $ref: '#/components/schemas/FeeInvoiceStatusEnum'
+          readOnly: true
+        status_display:
+          type: string
+          readOnly: true
+        payments:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeePayment'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - admission_number
+      - created_at
+      - due_amount
+      - due_date
+      - fee_head_name
+      - id
+      - invoice_no
+      - net_amount
+      - paid_amount
+      - payments
+      - school
+      - status
+      - status_display
+      - student
+      - student_name
+      - title
+      - total_amount
+      - updated_at
+      - year
+    FeeInvoiceRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        student:
+          type: string
+          format: uuid
+        fee_head:
+          type: string
+          format: uuid
+          nullable: true
+        title:
+          type: string
+          minLength: 1
+          description: e.g. January 2026 Tuition Fee
+          maxLength: 200
+        month:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          nullable: true
+          description: Month 1 to 12
+        year:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: e.g. 2026
+        total_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        waiver_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Scholarship / waiver discount
+        due_date:
+          type: string
+          format: date
+      required:
+      - due_date
+      - school
+      - student
+      - title
+      - total_amount
+      - year
+    FeeInvoiceStatusEnum:
+      enum:
+      - PENDING
+      - PARTIAL
+      - PAID
+      - OVERDUE
+      type: string
+      description: |-
+        * `PENDING` - Pending (বকেয়া)
+        * `PARTIAL` - Partially Paid (আংশিক পরিশোধিত)
+        * `PAID` - Paid in Full (পরিশোধিত)
+        * `OVERDUE` - Overdue (মেয়াদোত্তীর্ণ)
+    FeePayment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        invoice:
+          type: string
+          format: uuid
+        receipt_no:
+          type: string
+          readOnly: true
+        amount_paid:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        payment_method:
+          $ref: '#/components/schemas/PaymentMethodEnum'
+        payment_method_display:
+          type: string
+          readOnly: true
+        transaction_id:
+          type: string
+          description: TrxID for bKash/Nagad or Bank Voucher No
+          maxLength: 100
+        paid_at:
+          type: string
+          format: date-time
+          readOnly: true
+        received_by:
+          type: string
+          format: uuid
+          nullable: true
+        received_by_name:
+          type: string
+          readOnly: true
+        remarks:
+          type: string
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount_paid
+      - created_at
+      - id
+      - invoice
+      - paid_at
+      - payment_method_display
+      - receipt_no
+      - received_by_name
+      - school
+      - updated_at
+    FeePaymentRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        invoice:
+          type: string
+          format: uuid
+        amount_paid:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        payment_method:
+          $ref: '#/components/schemas/PaymentMethodEnum'
+        transaction_id:
+          type: string
+          description: TrxID for bKash/Nagad or Bank Voucher No
+          maxLength: 100
+        received_by:
+          type: string
+          format: uuid
+          nullable: true
+        remarks:
+          type: string
+          maxLength: 255
+      required:
+      - amount_paid
+      - invoice
+      - school
+    GenderEnum:
+      enum:
+      - MALE
+      - FEMALE
+      - OTHER
+      type: string
+      description: |-
+        * `MALE` - Male
+        * `FEMALE` - Female
+        * `OTHER` - Other
+    LetterGradeEnum:
+      enum:
+      - A+
+      - A
+      - A-
+      - B
+      - C
+      - D
+      - F
+      type: string
+      description: |-
+        * `A+` - A+ (5.00)
+        * `A` - A (4.00)
+        * `A-` - A- (3.50)
+        * `B` - B (3.00)
+        * `C` - C (2.00)
+        * `D` - D (1.00)
+        * `F` - F (0.00)
+    MarkEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        exam_term:
+          type: string
+          format: uuid
+        exam_term_name:
+          type: string
+          readOnly: true
+        student:
+          type: string
+          format: uuid
+        student_name:
+          type: string
+          readOnly: true
+        admission_number:
+          type: string
+          readOnly: true
+        subject:
+          type: string
+          format: uuid
+        subject_name:
+          type: string
+          readOnly: true
+        subject_code:
+          type: string
+          readOnly: true
+        cq_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Creative Question / Written score
+        mcq_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: MCQ score
+        practical_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Practical / Lab score
+        total_obtained:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+        letter_grade:
+          allOf:
+          - $ref: '#/components/schemas/LetterGradeEnum'
+          readOnly: true
+        grade_point:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+          readOnly: true
+        is_passed:
+          type: boolean
+          readOnly: true
+        remarks:
+          type: string
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - admission_number
+      - created_at
+      - exam_term
+      - exam_term_name
+      - grade_point
+      - id
+      - is_passed
+      - letter_grade
+      - school
+      - student
+      - student_name
+      - subject
+      - subject_code
+      - subject_name
+      - total_obtained
+      - updated_at
+    MarkEntryRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        exam_term:
+          type: string
+          format: uuid
+        student:
+          type: string
+          format: uuid
+        subject:
+          type: string
+          format: uuid
+        cq_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Creative Question / Written score
+        mcq_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: MCQ score
+        practical_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Practical / Lab score
+        remarks:
+          type: string
+          maxLength: 255
+      required:
+      - exam_term
+      - school
+      - student
+      - subject
+    MediumEnum:
+      enum:
+      - BANGLA_MEDIUM
+      - ENGLISH_VERSION
+      type: string
+      description: |-
+        * `BANGLA_MEDIUM` - Bangla Medium
+        * `ENGLISH_VERSION` - English Version (NCTB)
+    Notice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        title:
+          type: string
+          maxLength: 255
+        content:
+          type: string
+        target_role:
+          $ref: '#/components/schemas/TargetRoleEnum'
+        target_role_display:
+          type: string
+          readOnly: true
+        attachment:
+          type: string
+          format: uri
+          nullable: true
+        is_published:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - content
+      - created_at
+      - id
+      - school
+      - target_role_display
+      - title
+      - updated_at
+    NoticeRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+          maxLength: 255
+        content:
+          type: string
+          minLength: 1
+        target_role:
+          $ref: '#/components/schemas/TargetRoleEnum'
+        attachment:
+          type: string
+          format: binary
+          nullable: true
+        is_published:
+          type: boolean
+      required:
+      - content
+      - school
+      - title
+    PaginatedAcademicYearList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AcademicYear'
+    PaginatedAdmissionApplicationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdmissionApplication'
+    PaginatedClassRoomList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClassRoom'
+    PaginatedExamTermList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExamTerm'
+    PaginatedFeeHeadList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeeHead'
+    PaginatedFeeInvoiceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeeInvoice'
+    PaginatedFeePaymentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeePayment'
+    PaginatedMarkEntryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/MarkEntry'
+    PaginatedNoticeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notice'
+    PaginatedSMSLogList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SMSLog'
+    PaginatedSchoolList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/School'
+    PaginatedSectionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Section'
+    PaginatedStaffProfileList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffProfile'
+    PaginatedStudentAttendanceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentAttendance'
+    PaginatedStudentEnrollmentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentEnrollment'
+    PaginatedStudentProfileList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentProfile'
+    PaginatedSubjectList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Subject'
+    PaginatedUserList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+    PatchedAcademicYearRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          description: e.g. 2026 or 2026-2027
+          maxLength: 50
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        is_current:
+          type: boolean
+    PatchedAdmissionApplicationRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+          format: uuid
+        classroom:
+          type: string
+          format: uuid
+          description: Class seeking admission to
+        applicant_name_en:
+          type: string
+          minLength: 1
+          maxLength: 150
+        applicant_name_bn:
+          type: string
+          maxLength: 150
+        gender:
+          $ref: '#/components/schemas/GenderEnum'
+        date_of_birth:
+          type: string
+          format: date
+        birth_certificate_no:
+          type: string
+          description: 17 digit online birth registration
+          maxLength: 50
+        religion:
+          type: string
+          minLength: 1
+          maxLength: 30
+        blood_group:
+          type: string
+          maxLength: 5
+        father_name_en:
+          type: string
+          minLength: 1
+          maxLength: 100
+        father_name_bn:
+          type: string
+          maxLength: 100
+        father_phone:
+          type: string
+          maxLength: 20
+        father_occupation:
+          type: string
+          maxLength: 100
+        mother_name_en:
+          type: string
+          minLength: 1
+          maxLength: 100
+        mother_name_bn:
+          type: string
+          maxLength: 100
+        mother_phone:
+          type: string
+          maxLength: 20
+        guardian_phone:
+          type: string
+          minLength: 1
+          description: Primary SMS & Emergency Phone No
+          maxLength: 20
+        present_address:
+          type: string
+          minLength: 1
+        permanent_address:
+          type: string
+        previous_school_name:
+          type: string
+          maxLength: 200
+        previous_class:
+          type: string
+          maxLength: 50
+        previous_gpa:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+          nullable: true
+    PatchedClassRoomRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        grade_level:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Grade level 1 to 10
+        name_en:
+          type: string
+          minLength: 1
+          description: e.g. Class 10
+          maxLength: 50
+        name_bn:
+          type: string
+          minLength: 1
+          description: e.g. ১০ম শ্রেণি
+          maxLength: 50
+        stage:
+          $ref: '#/components/schemas/StageEnum'
+    PatchedExamTermRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          description: e.g. Annual Examination 2026
+          maxLength: 100
+        exam_type:
+          $ref: '#/components/schemas/ExamTypeEnum'
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        is_published:
+          type: boolean
+          description: Set to True to publish results to students and parents
+    PatchedFeeHeadRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          description: e.g. Monthly Tuition Fee / মাসিক বেতন, Admission Fee, Exam
+            Fee
+          maxLength: 100
+        code:
+          type: string
+          minLength: 1
+          description: e.g. TUITION, ADMISSION, EXAM, SESSION
+          maxLength: 50
+        default_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Default amount in ৳ BDT
+        is_recurring:
+          type: boolean
+          description: Whether this fee repeats monthly
+    PatchedFeeInvoiceRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        student:
+          type: string
+          format: uuid
+        fee_head:
+          type: string
+          format: uuid
+          nullable: true
+        title:
+          type: string
+          minLength: 1
+          description: e.g. January 2026 Tuition Fee
+          maxLength: 200
+        month:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          nullable: true
+          description: Month 1 to 12
+        year:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: e.g. 2026
+        total_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        waiver_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Scholarship / waiver discount
+        due_date:
+          type: string
+          format: date
+    PatchedMarkEntryRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        exam_term:
+          type: string
+          format: uuid
+        student:
+          type: string
+          format: uuid
+        subject:
+          type: string
+          format: uuid
+        cq_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Creative Question / Written score
+        mcq_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: MCQ score
+        practical_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Practical / Lab score
+        remarks:
+          type: string
+          maxLength: 255
+    PatchedNoticeRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+          maxLength: 255
+        content:
+          type: string
+          minLength: 1
+        target_role:
+          $ref: '#/components/schemas/TargetRoleEnum'
+        attachment:
+          type: string
+          format: binary
+          nullable: true
+        is_published:
+          type: boolean
+    PatchedSMSLogRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        recipient_phone:
+          type: string
+          minLength: 1
+          maxLength: 20
+        recipient_user:
+          type: string
+          format: uuid
+          nullable: true
+        sms_type:
+          $ref: '#/components/schemas/SmsTypeEnum'
+        message_body:
+          type: string
+          minLength: 1
+          description: UTF-8 Unicode Bengali SMS text
+    PatchedSchoolRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+        name_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name_bn:
+          type: string
+          maxLength: 255
+        eiin_number:
+          type: string
+          nullable: true
+          maxLength: 20
+        board:
+          $ref: '#/components/schemas/BoardEnum'
+        established_year:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          nullable: true
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 100
+          - type: string
+            maxLength: 0
+        phone:
+          type: string
+          maxLength: 20
+        address:
+          type: string
+        logo:
+          type: string
+          format: binary
+          nullable: true
+        principal_signature:
+          type: string
+          format: binary
+          nullable: true
+        currency_symbol:
+          type: string
+          minLength: 1
+          maxLength: 10
+        is_active:
+          type: boolean
+    PatchedSectionRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        classroom:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          description: e.g. Padma, Meghna, Jamuna, Shapla, Golap
+          maxLength: 50
+        shift:
+          allOf:
+          - $ref: '#/components/schemas/ShiftEnum'
+          default: DAY
+        medium:
+          $ref: '#/components/schemas/MediumEnum'
+        academic_group:
+          $ref: '#/components/schemas/SectionAcademicGroupEnum'
+        room_number:
+          type: string
+          maxLength: 30
+        capacity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        class_teacher:
+          type: string
+          format: uuid
+          nullable: true
+    PatchedStaffProfileRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        user:
+          type: string
+          format: uuid
+        employee_id:
+          type: string
+          minLength: 1
+          description: e.g. EMP-2026-001
+          maxLength: 50
+        designation:
+          $ref: '#/components/schemas/DesignationEnum'
+        department:
+          type: string
+          description: e.g. Science, Commerce, Arts, Administration
+          maxLength: 100
+        qualification:
+          type: string
+          description: e.g. B.Ed, M.Sc in Mathematics, B.A (Hons) in English
+          maxLength: 200
+        joining_date:
+          type: string
+          format: date
+          nullable: true
+        basic_salary:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Basic salary in ৳ BDT
+        status:
+          $ref: '#/components/schemas/StaffProfileStatusEnum'
+    PatchedStudentAttendanceRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        student:
+          type: string
+          format: uuid
+        section:
+          type: string
+          format: uuid
+        date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/StudentAttendanceStatusEnum'
+        entry_time:
+          type: string
+          format: time
+          nullable: true
+        remarks:
+          type: string
+          maxLength: 255
+    PatchedStudentEnrollmentRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        student:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+          format: uuid
+        section:
+          type: string
+          format: uuid
+        roll_number:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Class roll number
+        is_active:
+          type: boolean
+    PatchedStudentProfileRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        user:
+          type: string
+          format: uuid
+        admission_number:
+          type: string
+          minLength: 1
+          description: Unique admission ID per school
+          maxLength: 50
+        board_registration_no:
+          type: string
+          nullable: true
+          description: Education Board Registration No for Class 8 / SSC
+          maxLength: 50
+        father_name_en:
+          type: string
+          maxLength: 100
+        father_name_bn:
+          type: string
+          maxLength: 100
+        father_occupation:
+          type: string
+          maxLength: 100
+        mother_name_en:
+          type: string
+          maxLength: 100
+        mother_name_bn:
+          type: string
+          maxLength: 100
+        mother_occupation:
+          type: string
+          maxLength: 100
+        guardian_user:
+          type: string
+          format: uuid
+          nullable: true
+          description: Linked parent/guardian account
+        status:
+          $ref: '#/components/schemas/StudentProfileStatusEnum'
+    PatchedSubjectRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        classroom:
+          type: string
+          format: uuid
+        code:
+          type: string
+          minLength: 1
+          description: NCTB Subject Code e.g. 101, 107, 109
+          maxLength: 20
+        name_en:
+          type: string
+          minLength: 1
+          description: e.g. Bangla, English, Mathematics
+          maxLength: 100
+        name_bn:
+          type: string
+          minLength: 1
+          description: e.g. বাংলা, ইংরেজি, সাধারণ গণিত
+          maxLength: 100
+        academic_group:
+          $ref: '#/components/schemas/SubjectAcademicGroupEnum'
+        total_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        has_practical:
+          type: boolean
+        cq_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Creative Question / Written marks
+        mcq_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Multiple Choice Question marks
+        practical_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Practical / Lab marks
+        pass_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+    PatchedUserRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+          nullable: true
+          description: Null for platform Super Admin
+        username:
+          type: string
+          minLength: 1
+          maxLength: 100
+        email:
+          nullable: true
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 255
+          - type: string
+            maxLength: 0
+        phone:
+          type: string
+          nullable: true
+          maxLength: 20
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        bangla_name:
+          type: string
+          description: নাম (বাংলায়)
+          maxLength: 200
+        avatar:
+          type: string
+          format: binary
+          nullable: true
+        is_active:
+          type: boolean
+    PaymentMethodEnum:
+      enum:
+      - CASH
+      - BKASH
+      - NAGAD
+      - ROCKET
+      - BANK_DEPOSIT
+      type: string
+      description: |-
+        * `CASH` - Cash (নগদ গ্রহণ)
+        * `BKASH` - bKash (বিকাশ)
+        * `NAGAD` - Nagad (নগদ)
+        * `ROCKET` - Rocket (রকেট)
+        * `BANK_DEPOSIT` - Bank Deposit / Slip (ব্যাংক জমা)
+    ReligionEnum:
+      enum:
+      - ISLAM
+      - HINDUISM
+      - BUDDHISM
+      - CHRISTIANITY
+      - OTHER
+      type: string
+      description: |-
+        * `ISLAM` - Islam
+        * `HINDUISM` - Hinduism
+        * `BUDDHISM` - Buddhism
+        * `CHRISTIANITY` - Christianity
+        * `OTHER` - Other
+    RoleEnum:
+      enum:
+      - SUPER_ADMIN
+      - SCHOOL_ADMIN
+      - TEACHER
+      - STUDENT
+      - PARENT
+      - ACCOUNTANT
+      - LIBRARIAN
+      type: string
+      description: |-
+        * `SUPER_ADMIN` - Super Admin
+        * `SCHOOL_ADMIN` - School Admin (Headmaster / Principal)
+        * `TEACHER` - Teacher
+        * `STUDENT` - Student
+        * `PARENT` - Parent / Guardian
+        * `ACCOUNTANT` - Accountant
+        * `LIBRARIAN` - Librarian
+    SMSLog:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        recipient_phone:
+          type: string
+          maxLength: 20
+        recipient_user:
+          type: string
+          format: uuid
+          nullable: true
+        sms_type:
+          $ref: '#/components/schemas/SmsTypeEnum'
+        sms_type_display:
+          type: string
+          readOnly: true
+        message_body:
+          type: string
+          description: UTF-8 Unicode Bengali SMS text
+        gateway_response:
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/SMSLogStatusEnum'
+          readOnly: true
+        status_display:
+          type: string
+          readOnly: true
+        sent_at:
+          type: string
+          format: date-time
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - gateway_response
+      - id
+      - message_body
+      - recipient_phone
+      - school
+      - sent_at
+      - sms_type_display
+      - status
+      - status_display
+      - updated_at
+    SMSLogRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        recipient_phone:
+          type: string
+          minLength: 1
+          maxLength: 20
+        recipient_user:
+          type: string
+          format: uuid
+          nullable: true
+        sms_type:
+          $ref: '#/components/schemas/SmsTypeEnum'
+        message_body:
+          type: string
+          minLength: 1
+          description: UTF-8 Unicode Bengali SMS text
+      required:
+      - message_body
+      - recipient_phone
+      - school
+    SMSLogStatusEnum:
+      enum:
+      - QUEUED
+      - SENT
+      - FAILED
+      type: string
+      description: |-
+        * `QUEUED` - Queued
+        * `SENT` - Sent Successfully
+        * `FAILED` - Failed
+    School:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 50
+        name_en:
+          type: string
+          maxLength: 255
+        name_bn:
+          type: string
+          maxLength: 255
+        eiin_number:
+          type: string
+          nullable: true
+          maxLength: 20
+        board:
+          $ref: '#/components/schemas/BoardEnum'
+        board_display:
+          type: string
+          readOnly: true
+        established_year:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          nullable: true
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 100
+          - type: string
+            maxLength: 0
+        phone:
+          type: string
+          maxLength: 20
+        address:
+          type: string
+        logo:
+          type: string
+          format: uri
+          nullable: true
+        principal_signature:
+          type: string
+          format: uri
+          nullable: true
+        currency_symbol:
+          type: string
+          maxLength: 10
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - board_display
+      - code
+      - created_at
+      - id
+      - name_en
+      - updated_at
+    SchoolRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+        name_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name_bn:
+          type: string
+          maxLength: 255
+        eiin_number:
+          type: string
+          nullable: true
+          maxLength: 20
+        board:
+          $ref: '#/components/schemas/BoardEnum'
+        established_year:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          nullable: true
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 100
+          - type: string
+            maxLength: 0
+        phone:
+          type: string
+          maxLength: 20
+        address:
+          type: string
+        logo:
+          type: string
+          format: binary
+          nullable: true
+        principal_signature:
+          type: string
+          format: binary
+          nullable: true
+        currency_symbol:
+          type: string
+          minLength: 1
+          maxLength: 10
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name_en
+    Section:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        classroom:
+          type: string
+          format: uuid
+        classroom_name:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          description: e.g. Padma, Meghna, Jamuna, Shapla, Golap
+          maxLength: 50
+        shift:
+          allOf:
+          - $ref: '#/components/schemas/ShiftEnum'
+          default: DAY
+        shift_display:
+          type: string
+          readOnly: true
+        medium:
+          $ref: '#/components/schemas/MediumEnum'
+        medium_display:
+          type: string
+          readOnly: true
+        academic_group:
+          $ref: '#/components/schemas/SectionAcademicGroupEnum'
+        academic_group_display:
+          type: string
+          readOnly: true
+        room_number:
+          type: string
+          maxLength: 30
+        capacity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        class_teacher:
+          type: string
+          format: uuid
+          nullable: true
+        class_teacher_name:
+          type: string
+          readOnly: true
+        enrolled_students_count:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - academic_group_display
+      - class_teacher_name
+      - classroom
+      - classroom_name
+      - created_at
+      - enrolled_students_count
+      - id
+      - medium_display
+      - name
+      - school
+      - shift_display
+      - updated_at
+    SectionAcademicGroupEnum:
+      enum:
+      - GENERAL
+      - SCIENCE
+      - BUSINESS_STUDIES
+      - HUMANITIES
+      type: string
+      description: |-
+        * `GENERAL` - General (Common for Class 1-8)
+        * `SCIENCE` - Science (বিজ্ঞান)
+        * `BUSINESS_STUDIES` - Business Studies (ব্যবসায় শিক্ষা)
+        * `HUMANITIES` - Humanities (মানবিক)
+    SectionRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        classroom:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          description: e.g. Padma, Meghna, Jamuna, Shapla, Golap
+          maxLength: 50
+        shift:
+          allOf:
+          - $ref: '#/components/schemas/ShiftEnum'
+          default: DAY
+        medium:
+          $ref: '#/components/schemas/MediumEnum'
+        academic_group:
+          $ref: '#/components/schemas/SectionAcademicGroupEnum'
+        room_number:
+          type: string
+          maxLength: 30
+        capacity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        class_teacher:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - classroom
+      - name
+      - school
+    ShiftEnum:
+      enum:
+      - MORNING
+      - DAY
+      type: string
+      description: |-
+        * `MORNING` - Morning Shift (প্রভাতী শাখা)
+        * `DAY` - Day Shift (দিবা শাখা)
+    SmsTypeEnum:
+      enum:
+      - ATTENDANCE_ABSENT
+      - EXAM_RESULT
+      - FEE_REMINDER
+      - GENERAL_NOTICE
+      - OTP
+      type: string
+      description: |-
+        * `ATTENDANCE_ABSENT` - Absent Alert (অনুপস্থিতি বার্তা)
+        * `EXAM_RESULT` - Exam Result Published (পরীক্ষার ফলাফল)
+        * `FEE_REMINDER` - Fee Payment Reminder (বেতন ও বকেয়া নোটিশ)
+        * `GENERAL_NOTICE` - General Announcement (সাধারণ নোটিশ)
+        * `OTP` - Authentication OTP (ওয়ান টাইম পাসওয়ার্ড)
+    StaffProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        school_name:
+          type: string
+          readOnly: true
+        user:
+          type: string
+          format: uuid
+        user_details:
+          allOf:
+          - $ref: '#/components/schemas/User'
+          readOnly: true
+        employee_id:
+          type: string
+          description: e.g. EMP-2026-001
+          maxLength: 50
+        designation:
+          $ref: '#/components/schemas/DesignationEnum'
+        designation_display:
+          type: string
+          readOnly: true
+        department:
+          type: string
+          description: e.g. Science, Commerce, Arts, Administration
+          maxLength: 100
+        qualification:
+          type: string
+          description: e.g. B.Ed, M.Sc in Mathematics, B.A (Hons) in English
+          maxLength: 200
+        joining_date:
+          type: string
+          format: date
+          nullable: true
+        basic_salary:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Basic salary in ৳ BDT
+        status:
+          $ref: '#/components/schemas/StaffProfileStatusEnum'
+        status_display:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - designation_display
+      - employee_id
+      - id
+      - school
+      - school_name
+      - status_display
+      - updated_at
+      - user
+      - user_details
+    StaffProfileRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        user:
+          type: string
+          format: uuid
+        employee_id:
+          type: string
+          minLength: 1
+          description: e.g. EMP-2026-001
+          maxLength: 50
+        designation:
+          $ref: '#/components/schemas/DesignationEnum'
+        department:
+          type: string
+          description: e.g. Science, Commerce, Arts, Administration
+          maxLength: 100
+        qualification:
+          type: string
+          description: e.g. B.Ed, M.Sc in Mathematics, B.A (Hons) in English
+          maxLength: 200
+        joining_date:
+          type: string
+          format: date
+          nullable: true
+        basic_salary:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          description: Basic salary in ৳ BDT
+        status:
+          $ref: '#/components/schemas/StaffProfileStatusEnum'
+      required:
+      - employee_id
+      - school
+      - user
+    StaffProfileStatusEnum:
+      enum:
+      - ACTIVE
+      - ON_LEAVE
+      - RESIGNED
+      - RETIRED
+      type: string
+      description: |-
+        * `ACTIVE` - Active (কর্মরত)
+        * `ON_LEAVE` - On Leave (ছুটিতে)
+        * `RESIGNED` - Resigned (অব্যাহতিপ্রাপ্ত)
+        * `RETIRED` - Retired (অবসরপ্রাপ্ত)
+    StageEnum:
+      enum:
+      - PRIMARY
+      - JUNIOR
+      - SECONDARY_SSC
+      type: string
+      description: |-
+        * `PRIMARY` - Primary (Class 1-5)
+        * `JUNIOR` - Junior Secondary (Class 6-8)
+        * `SECONDARY_SSC` - Secondary / SSC (Class 9-10)
+    StudentAttendance:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        student:
+          type: string
+          format: uuid
+        student_name:
+          type: string
+          readOnly: true
+        admission_number:
+          type: string
+          readOnly: true
+        section:
+          type: string
+          format: uuid
+        section_name:
+          type: string
+          readOnly: true
+        classroom_name:
+          type: string
+          readOnly: true
+        date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/StudentAttendanceStatusEnum'
+        status_display:
+          type: string
+          readOnly: true
+        entry_time:
+          type: string
+          format: time
+          nullable: true
+        remarks:
+          type: string
+          maxLength: 255
+        sms_sent:
+          type: boolean
+          readOnly: true
+          description: True if absent SMS notification was dispatched
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - admission_number
+      - classroom_name
+      - created_at
+      - date
+      - id
+      - school
+      - section
+      - section_name
+      - sms_sent
+      - status_display
+      - student
+      - student_name
+      - updated_at
+    StudentAttendanceRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        student:
+          type: string
+          format: uuid
+        section:
+          type: string
+          format: uuid
+        date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/StudentAttendanceStatusEnum'
+        entry_time:
+          type: string
+          format: time
+          nullable: true
+        remarks:
+          type: string
+          maxLength: 255
+      required:
+      - date
+      - school
+      - section
+      - student
+    StudentAttendanceStatusEnum:
+      enum:
+      - PRESENT
+      - ABSENT
+      - LATE
+      - EXCUSED
+      type: string
+      description: |-
+        * `PRESENT` - Present (উপস্থিত)
+        * `ABSENT` - Absent (অনুপস্থিত)
+        * `LATE` - Late (বিলম্বিত)
+        * `EXCUSED` - Excused / Leave (ছুটি)
+    StudentEnrollment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        student:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+          format: uuid
+        academic_year_name:
+          type: string
+          readOnly: true
+        section:
+          type: string
+          format: uuid
+        section_name:
+          type: string
+          readOnly: true
+        classroom_name:
+          type: string
+          readOnly: true
+        roll_number:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Class roll number
+        enrolled_date:
+          type: string
+          format: date
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - academic_year
+      - academic_year_name
+      - classroom_name
+      - created_at
+      - enrolled_date
+      - id
+      - roll_number
+      - school
+      - section
+      - section_name
+      - student
+      - updated_at
+    StudentEnrollmentRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        student:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+          format: uuid
+        section:
+          type: string
+          format: uuid
+        roll_number:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Class roll number
+        is_active:
+          type: boolean
+      required:
+      - academic_year
+      - roll_number
+      - school
+      - section
+      - student
+    StudentProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        school_name:
+          type: string
+          readOnly: true
+        user:
+          type: string
+          format: uuid
+        user_details:
+          allOf:
+          - $ref: '#/components/schemas/User'
+          readOnly: true
+        admission_number:
+          type: string
+          description: Unique admission ID per school
+          maxLength: 50
+        board_registration_no:
+          type: string
+          nullable: true
+          description: Education Board Registration No for Class 8 / SSC
+          maxLength: 50
+        father_name_en:
+          type: string
+          maxLength: 100
+        father_name_bn:
+          type: string
+          maxLength: 100
+        father_occupation:
+          type: string
+          maxLength: 100
+        mother_name_en:
+          type: string
+          maxLength: 100
+        mother_name_bn:
+          type: string
+          maxLength: 100
+        mother_occupation:
+          type: string
+          maxLength: 100
+        guardian_user:
+          type: string
+          format: uuid
+          nullable: true
+          description: Linked parent/guardian account
+        status:
+          $ref: '#/components/schemas/StudentProfileStatusEnum'
+        status_display:
+          type: string
+          readOnly: true
+        current_enrollment:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - admission_number
+      - created_at
+      - current_enrollment
+      - id
+      - school
+      - school_name
+      - status_display
+      - updated_at
+      - user
+      - user_details
+    StudentProfileRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        user:
+          type: string
+          format: uuid
+        admission_number:
+          type: string
+          minLength: 1
+          description: Unique admission ID per school
+          maxLength: 50
+        board_registration_no:
+          type: string
+          nullable: true
+          description: Education Board Registration No for Class 8 / SSC
+          maxLength: 50
+        father_name_en:
+          type: string
+          maxLength: 100
+        father_name_bn:
+          type: string
+          maxLength: 100
+        father_occupation:
+          type: string
+          maxLength: 100
+        mother_name_en:
+          type: string
+          maxLength: 100
+        mother_name_bn:
+          type: string
+          maxLength: 100
+        mother_occupation:
+          type: string
+          maxLength: 100
+        guardian_user:
+          type: string
+          format: uuid
+          nullable: true
+          description: Linked parent/guardian account
+        status:
+          $ref: '#/components/schemas/StudentProfileStatusEnum'
+      required:
+      - admission_number
+      - school
+      - user
+    StudentProfileStatusEnum:
+      enum:
+      - ACTIVE
+      - INACTIVE
+      - PASSED_OUT
+      - TRANSFERRED
+      type: string
+      description: |-
+        * `ACTIVE` - Active (নিয়মিত শিক্ষার্থী)
+        * `INACTIVE` - Inactive (অনিয়মিত)
+        * `PASSED_OUT` - Passed Out (উত্তীর্ণ)
+        * `TRANSFERRED` - Transferred / TC (ছাড়পত্রপ্রাপ্ত)
+    Subject:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+        classroom:
+          type: string
+          format: uuid
+        classroom_name:
+          type: string
+          readOnly: true
+        code:
+          type: string
+          description: NCTB Subject Code e.g. 101, 107, 109
+          maxLength: 20
+        name_en:
+          type: string
+          description: e.g. Bangla, English, Mathematics
+          maxLength: 100
+        name_bn:
+          type: string
+          description: e.g. বাংলা, ইংরেজি, সাধারণ গণিত
+          maxLength: 100
+        academic_group:
+          $ref: '#/components/schemas/SubjectAcademicGroupEnum'
+        academic_group_display:
+          type: string
+          readOnly: true
+        total_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        has_practical:
+          type: boolean
+        cq_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Creative Question / Written marks
+        mcq_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Multiple Choice Question marks
+        practical_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Practical / Lab marks
+        pass_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - academic_group_display
+      - classroom
+      - classroom_name
+      - code
+      - created_at
+      - id
+      - name_bn
+      - name_en
+      - school
+      - updated_at
+    SubjectAcademicGroupEnum:
+      enum:
+      - GENERAL
+      - SCIENCE
+      - BUSINESS_STUDIES
+      - HUMANITIES
+      - OPTIONAL
+      type: string
+      description: |-
+        * `GENERAL` - General / Compulsory
+        * `SCIENCE` - Science
+        * `BUSINESS_STUDIES` - Business Studies
+        * `HUMANITIES` - Humanities
+        * `OPTIONAL` - Optional / 4th Subject
+    SubjectRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+        classroom:
+          type: string
+          format: uuid
+        code:
+          type: string
+          minLength: 1
+          description: NCTB Subject Code e.g. 101, 107, 109
+          maxLength: 20
+        name_en:
+          type: string
+          minLength: 1
+          description: e.g. Bangla, English, Mathematics
+          maxLength: 100
+        name_bn:
+          type: string
+          minLength: 1
+          description: e.g. বাংলা, ইংরেজি, সাধারণ গণিত
+          maxLength: 100
+        academic_group:
+          $ref: '#/components/schemas/SubjectAcademicGroupEnum'
+        total_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        has_practical:
+          type: boolean
+        cq_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Creative Question / Written marks
+        mcq_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Multiple Choice Question marks
+        practical_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Practical / Lab marks
+        pass_marks:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+      required:
+      - classroom
+      - code
+      - name_bn
+      - name_en
+      - school
+    TargetRoleEnum:
+      enum:
+      - ALL
+      - STUDENT
+      - TEACHER
+      - PARENT
+      type: string
+      description: |-
+        * `ALL` - All (সকলের জন্য)
+        * `STUDENT` - Students Only (শুধুমাত্র শিক্ষার্থীদের জন্য)
+        * `TEACHER` - Teachers & Staff Only (শিক্ষকদের জন্য)
+        * `PARENT` - Parents / Guardians Only (অভিভাবকদের জন্য)
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          minLength: 1
+      required:
+      - refresh
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+          nullable: true
+          description: Null for platform Super Admin
+        school_name:
+          type: string
+          readOnly: true
+        username:
+          type: string
+          maxLength: 100
+        email:
+          nullable: true
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 255
+          - type: string
+            maxLength: 0
+        phone:
+          type: string
+          nullable: true
+          maxLength: 20
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        role_display:
+          type: string
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        bangla_name:
+          type: string
+          description: নাম (বাংলায়)
+          maxLength: 200
+        avatar:
+          type: string
+          format: uri
+          nullable: true
+        is_active:
+          type: boolean
+        profile:
+          allOf:
+          - $ref: '#/components/schemas/UserProfile'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - profile
+      - role_display
+      - school_name
+      - updated_at
+      - username
+    UserCreate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        school:
+          type: string
+          format: uuid
+          nullable: true
+          description: Null for platform Super Admin
+        username:
+          type: string
+          maxLength: 100
+        email:
+          nullable: true
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 255
+          - type: string
+            maxLength: 0
+        phone:
+          type: string
+          nullable: true
+          maxLength: 20
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        bangla_name:
+          type: string
+          description: নাম (বাংলায়)
+          maxLength: 200
+      required:
+      - id
+      - username
+    UserCreateRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+          nullable: true
+          description: Null for platform Super Admin
+        username:
+          type: string
+          minLength: 1
+          maxLength: 100
+        email:
+          nullable: true
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 255
+          - type: string
+            maxLength: 0
+        phone:
+          type: string
+          nullable: true
+          maxLength: 20
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        bangla_name:
+          type: string
+          description: নাম (বাংলায়)
+          maxLength: 200
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        profile_data:
+          type: object
+          additionalProperties: {}
+          writeOnly: true
+      required:
+      - password
+      - username
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        nid_or_birth_cert:
+          type: string
+          description: National ID or Digital 17-digit Birth Registration Certificate
+            No
+          maxLength: 50
+        gender:
+          $ref: '#/components/schemas/GenderEnum'
+        blood_group:
+          oneOf:
+          - $ref: '#/components/schemas/BloodGroupEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        religion:
+          $ref: '#/components/schemas/ReligionEnum'
+        present_address:
+          type: string
+        permanent_address:
+          type: string
+        district:
+          type: string
+          maxLength: 50
+        emergency_contact_name:
+          type: string
+          maxLength: 100
+        emergency_contact_phone:
+          type: string
+          maxLength: 20
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - updated_at
+    UserProfileRequest:
+      type: object
+      properties:
+        nid_or_birth_cert:
+          type: string
+          description: National ID or Digital 17-digit Birth Registration Certificate
+            No
+          maxLength: 50
+        gender:
+          $ref: '#/components/schemas/GenderEnum'
+        blood_group:
+          oneOf:
+          - $ref: '#/components/schemas/BloodGroupEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        religion:
+          $ref: '#/components/schemas/ReligionEnum'
+        present_address:
+          type: string
+        permanent_address:
+          type: string
+        district:
+          type: string
+          maxLength: 50
+        emergency_contact_name:
+          type: string
+          maxLength: 100
+        emergency_contact_phone:
+          type: string
+          maxLength: 20
+    UserRequest:
+      type: object
+      properties:
+        school:
+          type: string
+          format: uuid
+          nullable: true
+          description: Null for platform Super Admin
+        username:
+          type: string
+          minLength: 1
+          maxLength: 100
+        email:
+          nullable: true
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 255
+          - type: string
+            maxLength: 0
+        phone:
+          type: string
+          nullable: true
+          maxLength: 20
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        bangla_name:
+          type: string
+          description: নাম (বাংলায়)
+          maxLength: 200
+        avatar:
+          type: string
+          format: binary
+          nullable: true
+        is_active:
+          type: boolean
+      required:
+      - username
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
